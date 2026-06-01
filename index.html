@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>薛晨杨 — 个人作品集</title>
+<style>
+  :root {
+    --bg: #faf7f2;
+    --bg-warm: #f5efe6;
+    --text: #1a1a1a;
+    --text-muted: #6b6b6b;
+    --text-weak: #999;
+    --accent: #b8860b;
+    --accent-light: #d4a853;
+    --border: rgba(0,0,0,0.06);
+    --card-bg: rgba(255,255,255,0.6);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", -apple-system, sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    transition: background 0.3s ease;
+  }
+
+  /* ========== HERO ========== */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    cursor: default;
+  }
+
+  .hero-bg-word {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -55%);
+    font-family: "SF Pro Display", "Inter", -apple-system, sans-serif;
+    font-size: clamp(60px, 9vw, 130px);
+    font-weight: 700;
+    color: rgba(0,0,0,0.02);
+    pointer-events: none;
+    user-select: none;
+    white-space: nowrap;
+    z-index: 0;
+    letter-spacing: -0.03em;
+    animation: bgWordIn 1.8s 0.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+    will-change: transform;
+    transition: color 0.6s ease;
+  }
+
+  @keyframes bgWordIn {
+    to { opacity: 1; transform: translate(-50%, -55%); }
+  }
+
+  .hero:hover .hero-bg-word {
+    color: rgba(0,0,0,0.04);
+    transition: color 0.6s ease;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+
+  .hero-title {
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+    color: var(--text);
+    animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .hero-title .accent {
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    margin-top: 24px;
+    font-size: clamp(14px, 1.4vw, 18px);
+    color: var(--text-muted);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    animation: fadeUp 1.2s 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    animation: fadeUp 1.2s 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards, bounce 2s 1.8s infinite;
+    opacity: 0;
+  }
+
+  .scroll-hint span {
+    display: block;
+    width: 1px;
+    height: 36px;
+    background: var(--text-weak);
+    margin: 0 auto;
+    border-radius: 1px;
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ========== SECTIONS ========== */
+  .section {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 24px 140px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .section-label {
+    font-family: "SF Pro Display", "Inter", -apple-system, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 40px;
+  }
+
+  .section-title {
+    font-size: clamp(24px, 3.5vw, 36px);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    margin-bottom: 32px;
+    line-height: 1.35;
+  }
+
+  /* ========== ABOUT ========== */
+  .about-text {
+    font-size: clamp(15px, 1.5vw, 17px);
+    color: var(--text-muted);
+    line-height: 1.9;
+  }
+
+  .about-text strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .about-text .highlight {
+    color: var(--accent);
+  }
+
+  /* ========== EXPERIENCE ========== */
+  .exp-item {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 32px;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .exp-item:last-child { border-bottom: none; }
+
+  .exp-meta {
+    font-family: "SF Pro Display", "Inter", -apple-system, sans-serif;
+    font-size: 13px;
+    color: var(--text-weak);
+    line-height: 1.8;
+  }
+
+  .exp-meta .company {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    display: block;
+  }
+
+  .exp-body h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    letter-spacing: 0.01em;
+  }
+
+  .exp-body p {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+
+  .exp-body .tag-row {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    padding: 4px 12px;
+    border-radius: 100px;
+    background: rgba(184,134,11,0.06);
+    color: var(--accent);
+    border: 1px solid rgba(184,134,11,0.15);
+    font-family: "SF Pro Display", "Inter", -apple-system, sans-serif;
+  }
+
+  /* ========== WORKS ========== */
+  .works-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    perspective: 800px;
+  }
+
+  a.work-card, .work-card {
+    display: block;
+    padding: 36px 32px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    transition: border-color 0.4s ease, background 0.4s ease, box-shadow 0.4s ease;
+    position: relative;
+    transform-style: preserve-3d;
+    will-change: transform;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  a.work-card:hover, .work-card:hover {
+    border-color: rgba(184,134,11,0.3);
+    background: rgba(255,255,255,0.8);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+  }
+
+  .work-card .work-year {
+    font-family: "SF Pro Display", "Inter", -apple-system, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--text-weak);
+    margin-bottom: 16px;
+  }
+
+  .work-card h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    letter-spacing: 0.01em;
+  }
+
+  .work-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .work-card .roles {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .work-card.coming-soon {
+    border-style: dashed;
+  }
+
+  .work-card.coming-soon .badge {
+    display: inline-block;
+    font-family: "SF Pro Display", "Inter", -apple-system, sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 12px;
+    border: 1px solid var(--accent);
+    padding: 2px 10px;
+    border-radius: 100px;
+  }
+
+  /* ========== SKILLS ========== */
+  .skills-group {
+    margin-bottom: 36px;
+  }
+
+  .skills-group:last-child { margin-bottom: 0; }
+
+  .skills-group-label {
+    font-family: "SF Pro Display", "Inter", -apple-system, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--text-weak);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+
+  .skills-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .skill-pill {
+    font-size: 14px;
+    padding: 8px 18px;
+    border-radius: 100px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    transition: border-color 0.3s ease, background 0.3s ease;
+  }
+
+  .skill-pill:hover {
+    border-color: rgba(184,134,11,0.25);
+    background: rgba(184,134,11,0.03);
+  }
+
+  /* ========== FOOTER ========== */
+  .footer {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+    text-align: center;
+  }
+
+  .footer-line {
+    font-size: 14px;
+    color: var(--text-weak);
+    margin-bottom: 8px;
+  }
+
+  .footer-line a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s ease;
+  }
+
+  .footer-line a:hover {
+    border-bottom-color: var(--accent);
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 640px) {
+    .exp-item {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .works-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-bg-word {
+      font-size: 60px;
+    }
+
+    .section {
+      padding-bottom: 100px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ====== HERO ====== -->
+<section class="hero" id="hero">
+  <div class="hero-bg-word">Hello, I'm Xue</div>
+  <div class="hero-content">
+    <h1 class="hero-title">
+      你好，我是<span class="accent">薛晨杨</span>
+    </h1>
+    <p class="hero-sub">广播电视编导 · 内容创作者 · AI 原生实践者</p>
+    <p class="hero-sub" style="margin-top: 12px; font-size: clamp(13px, 1.2vw, 15px); color: var(--accent);">在校大三 · 正在寻找内容编导 / 视频创作方向实习</p>
+  </div>
+  <div class="scroll-hint"><span></span></div>
+</section>
+
+<!-- ====== ABOUT ====== -->
+<section class="section" id="about">
+  <div class="section-label">About</div>
+  <p class="about-text">
+    山西师范大学广播电视编导专业大三在读，GPA <strong><span class="count-up" data-target="3.8" data-decimals="1">0</span></strong>（专业前 <strong><span class="count-up" data-target="10" data-suffix="%">0</span></strong>）。
+    在网易（北京）实习期间独立打造多条 <strong><span class="count-up" data-target="10" data-suffix=" 万+">0</span></strong> 播放量原创视频，单条最高 <strong><span class="count-up" data-target="30" data-suffix=" 万">0</span></strong>。
+    关注<span class="highlight">纪实影像</span>与<span class="highlight">新媒体内容</span>，擅长用 AIGC 工具赋能创作全流程，同时积极探索 Claude Code + DeepSeek V4 Pro 等 AI 工具链在内容工作流中的应用。
+    现独立制作纪录片两部，正在探索 <span class="highlight">AI 全链路创作</span>模式。
+  </p>
+</section>
+
+<!-- ====== EXPERIENCE ====== -->
+<section class="section" id="experience">
+  <div class="section-label">Experience</div>
+
+  <div class="exp-item">
+    <div class="exp-meta">
+      <span class="company">网易（北京）</span>
+      2025.11 – 2026.03<br>
+      内容编导实习生
+    </div>
+    <div class="exp-body">
+      <h3>百万粉丝账号内容运营与原创</h3>
+      <p>负责「未来公开课」视频号内容创作，运用 AIGC 工具完成脚本到成片全流程。三个月打造 3 条 10 万+ 爆款，单条最高 30 万播放。同时承接中国平安品牌商单（点赞 5000+），参与后厂村 AI 派活动执行并拉取十余万元赞助，协助举办 AIGC 创业大赛。</p>
+      <div class="tag-row">
+        <span class="tag">AIGC 全流程</span><span class="tag">品牌商单</span><span class="tag">活动执行</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-meta">
+      <span class="company">中国社会福利基金会<br>爱小丫基金</span>
+      2026.03 – 2026.05<br>
+      内容编导 / 后期剪辑
+    </div>
+    <div class="exp-body">
+      <h3>公益短视频全流程制作</h3>
+      <p>承接公益类短视频内容产出，基于原始素材独立完成文案脚本打磨、剪辑节奏把控等后期工作，产出多条宣传短视频，助力公益内容传播。</p>
+      <div class="tag-row">
+        <span class="tag">脚本创作</span><span class="tag">后期剪辑</span><span class="tag">公益传播</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== WORKS ====== -->
+<section class="section" id="works">
+  <div class="section-label">Works</div>
+
+  <div class="works-grid">
+    <a href="https://pan.quark.cn/s/8ba496f0d256" target="_blank" class="work-card">
+      <div class="work-year">2024</div>
+      <h3>你好，老陈</h3>
+      <p>独立制作纪录片，聚焦一位曾参与核试验的老人。采用双线剪辑手法，将历史记忆与当下生活交织叙事。</p>
+      <div class="roles">
+        <span class="tag">导演</span><span class="tag">摄像</span><span class="tag">后期</span>
+      </div>
+    </a>
+
+    <a href="https://pan.quark.cn/s/8ba496f0d256" target="_blank" class="work-card">
+      <div class="work-year">2025</div>
+      <h3>一把酸枣</h3>
+      <p>乡村振兴主题纪录片，以山西灵石酸枣产业为切口，记录当地农民依托特色农产品谋求发展的真实故事。</p>
+      <div class="roles">
+        <span class="tag">摄像</span><span class="tag">后期</span>
+      </div>
+    </a>
+
+    <a href="https://pan.quark.cn/s/8ba496f0d256" target="_blank" class="work-card coming-soon">
+      <span class="badge">COMING SOON</span>
+      <h3>AI 全链路创作作品</h3>
+      <p>探索 Claude Code + DeepSeek V4 Pro 搭建从选题策划到后期制作的完整 AI 工作管线。</p>
+      <div class="roles">
+        <span class="tag">策划</span><span class="tag">编导</span><span class="tag">AI 工作流</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ====== SKILLS ====== -->
+<section class="section" id="skills">
+  <div class="section-label">Skills & Tools</div>
+
+  <div class="skills-group">
+    <div class="skills-group-label">创作工具</div>
+    <div class="skills-row">
+      <span class="skill-pill">Premiere Pro</span>
+      <span class="skill-pill">Photoshop</span>
+      <span class="skill-pill">After Effects</span>
+      <span class="skill-pill">剪映</span>
+      <span class="skill-pill">即梦</span>
+      <span class="skill-pill">libTV</span>
+      <span class="skill-pill">Tapnow</span>
+    </div>
+  </div>
+
+  <div class="skills-group">
+    <div class="skills-group-label">AI 工具链</div>
+    <div class="skills-row">
+      <span class="skill-pill">Claude Code</span>
+      <span class="skill-pill">VS Code</span>
+      <span class="skill-pill">DeepSeek V4 Pro</span>
+      <span class="skill-pill">AIGC 全链路</span>
+    </div>
+  </div>
+
+  <div class="skills-group">
+    <div class="skills-group-label">资质</div>
+    <div class="skills-row">
+      <span class="skill-pill">演出经纪人资格证</span>
+      <span class="skill-pill">轻型无人机操控合格证</span>
+      <span class="skill-pill">C1 驾驶证</span>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer class="footer">
+  <div class="footer-line">
+    <a href="mailto:1306112334@qq.com">1306112334@qq.com</a>
+  </div>
+  <div class="footer-line">
+    <a href="https://pan.quark.cn/s/8ba496f0d256" target="_blank">作品集 · 夸克网盘</a>
+  </div>
+  <div class="footer-line" style="margin-top: 8px; font-size: 12px; color: var(--text-weak);">
+    © 2026 薛晨杨
+  </div>
+</footer>
+
+<script>
+(function() {
+  // ====== 1. Parallax — hero background word ======
+  const hero = document.getElementById('hero');
+  const heroWord = document.querySelector('.hero-bg-word');
+
+  function updateParallax() {
+    const rect = hero.getBoundingClientRect();
+    const heroHeight = rect.height;
+    const scrolled = -rect.top;
+    const progress = Math.max(0, Math.min(1, scrolled / heroHeight));
+    const yOffset = progress * 60; // move down as user scrolls
+    const opacity = 1 - progress * 1.2; // fade out on scroll
+    heroWord.style.transform = `translate(-50%, calc(-55% + ${yOffset}px))`;
+    heroWord.style.opacity = Math.max(0, opacity);
+  }
+
+  window.addEventListener('scroll', updateParallax, { passive: true });
+
+  // ====== 2. Count-up animation ======
+  const countUpElements = document.querySelectorAll('.count-up');
+  const counted = new Set();
+
+  function animateCount(el) {
+    if (counted.has(el)) return;
+    counted.add(el);
+
+    const target = parseFloat(el.dataset.target);
+    const decimals = parseInt(el.dataset.decimals) || 0;
+    const suffix = el.dataset.suffix || '';
+    const duration = 900;
+    const startTime = performance.now();
+
+    function update(now) {
+      const elapsed = now - startTime;
+      const progress = Math.min(1, elapsed / duration);
+      // Ease-out curve
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = target * eased;
+      el.textContent = current.toFixed(decimals) + suffix;
+      if (progress < 1) {
+        requestAnimationFrame(update);
+      }
+    }
+
+    requestAnimationFrame(update);
+  }
+
+  const countObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCount(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  countUpElements.forEach(el => countObserver.observe(el));
+
+  // ====== 3. 3D Tilt on work cards ======
+  const workCards = document.querySelectorAll('.work-card');
+
+  workCards.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateX = ((y - centerY) / centerY) * -4; // max ±4deg
+      const rotateY = ((x - centerX) / centerX) * 4;
+      card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg)';
+    });
+  });
+
+  // ====== 4. Scroll reveal ======
+  const sections = document.querySelectorAll('.section');
+  const observerOptions = {
+    threshold: 0.15,
+    rootMargin: '0px 0px -40px 0px'
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+
+  sections.forEach(section => observer.observe(section));
+
+  // Initial parallax position
+  updateParallax();
+})();
+</script>
+</body>
+</html>
